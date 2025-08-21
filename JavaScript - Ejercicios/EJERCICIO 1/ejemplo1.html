@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Primer Programa JavaScript</title>
+</head>
+<body>
+
+    <H1>Mi primer script en JavaScript</H1>
+
+    <script>
+
+        // Mi primer programa en JavaScript.
+        console.log("¡Hola Mundo desde la consola!");
+        let nom = "Melani";
+        const ed = 17;
+        const personas = [
+            { nom: "Magaly" , ed: "20" , ciu: "Buenos Aires" },
+            { nom: "Osvaldo" , ed: "18" , ciu: "Tucuman" },
+            { nom: "Leonor" , ed: "23" , ciu: "Cordoba" },
+            { nom: "Miguel" , ed: "22" , ciu: "Mendoza" },
+            { nom: "Sofia" , ed: "21" , ciu: "Salta" },
+            { nom: "Alexander" , ed: "19" , ciu: "Neuquen" },
+            { nom: "Judith" , ed: "18" , ciu: "Rio Negro" },
+            { nom: "Tomas" , ed: "22" , ciu: "Bariloche" }
+        ];
+        var ciu = "Buenos Aires";
+        let estud = true;
+        let hob = ["programar", "leer", "cantar"];
+        let pers = { nombre: "Melani", edad: 20, ciudad: "Buenos Aires" };
+
+        console.log("Nombre: ", nom);
+        console.log("Edad: ", ed);
+        console.log("Ciudad: ", ciu);
+        console.log("Estudiante:", estud);
+        console.log("Hobbies:", hob);
+        console.log("Persona:", pers);
+
+        console.log("Hola " + nom + " tienes " + ed + " años.");
+        console.log(`Hola ${nom}, tienes ${ed} años y vives en ${ciu}.`)
+
+        console.table(personas);
+
+    </script>
+</body>
+</html>

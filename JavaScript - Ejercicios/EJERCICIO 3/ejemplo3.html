@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funciones y condicionales</title>
+</head>
+<body>
+    <h1>Calculadora de Edad</h1>
+
+    <label for="nacimiento">Año de nacimiento</label>
+
+    <input type="number" id="nacimiento">
+
+    <button id="calcular">Calcular Edad</button>
+    <button id="futuroCumple">Próximo Cumpleaños</button>
+
+    <p id="resultadoEdad"></p>
+
+    <h3>Historial</h3>
+
+    <ul id="historial"></ul>
+
+    <script>
+        const resultado = document.getElementById("resultadoEdad");
+        const historial = document.getElementById("historial");
+        let consultas = [];
+
+        function calcularEdad(fechaNac) {
+            const now = new Date();
+            const nac = new Date(fechaNac);
+            const ed = now.getFullYear() - nac.getFullYear();
+            const mes = now.getMonth() - nac.getMonth();
+
+            if (ed < 0) return "El año de nacimiento no puede ser futuro";
+            if (ed > 120) return "¿Estás seguro de ese año?";
+
+            return (mes < 0 || (mes === 0 && now.getDate() < nac.getDate()))
+                ? `Tienes aproximadamente ${ed - 1} años.`
+                : `Tienes aproximadamente ${ed} años.`;
+        }
+
+        function diasParaCumple(fechaNac) {
+            const now = new Date();
+            const nac = new Date(fechaNac);
+            let futuro = new Date(now.getFullYear(), nac.getMonth(), nac.getDate());
+
+            if (futuro < now) futuro.setFullYear(now.getFullYear() + 1);
+
+            const happy = Math.ceil((futuro - now) / (1000 * 60 * 60 * 24));
+            return `¡Faltan ${happy} días para tu próximo cumpleaños!`;
+        }
+
+        document.getElementById("calcular").addEventListener("click", () => {
+            const fec = document.getElementById("nacimiento").value;
+            if (!fec) {
+                resultado.textContent = "Por favor, ingresa una fecha válida.";
+                return;
+            }
+            const mens = calcularEdad(fec);
+            resultado.textContent = mens;
+
+            consultas.unshift(mens);
+            if (consultas.length > 5) consultas.pop();
+            historial.innerHTML = consultas.map(c => `<li>${c}</li>`).join("");
+        });
+
+        document.getElementById("futuroCumple").addEventListener("click", () => {
+            const fec = document.getElementById("nacimiento").value;
+            if (!fec) {
+                resultado.textContent = "Por favor, ingresa una fecha válida.";
+                return;
+            }
+            resultado.textContent = diasParaCumple(fec);
+        });
+    </script>
+</body>
+</html>

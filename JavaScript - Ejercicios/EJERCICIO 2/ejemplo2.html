@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interacción con JavaScript</title>
+</head>
+<body>
+    <h1>Interacción con JavaScript</h1>
+
+    <button id="miBoton">Haz click aquí</button>
+    <button id="reiniciar">Restablecer</button>
+    <button id="tamaño">Cambiar Tamaño</button>
+    <button id="fondo">Cambiar Fondo</button>
+
+    <p id="resultado">Esperando clik...</p>
+    <p id="cont">Clics: 0</p>
+
+    <script>
+        const boton = document.getElementById("miBoton");
+        const restablecer = document.getElementById("reiniciar");
+        const cambiarTamaño = document.getElementById("tamaño");
+        const cambiarFondo = document.getElementById("fondo");
+        const parrafo = document.getElementById("resultado");
+        const contador = document.getElementById("cont");
+
+        let clics = 0;
+
+        boton.addEventListener("click", () => {
+            parrafo.textContent = "¡Has hecho clic en el botón!";
+            parrafo.style.color = "blue";
+            parrafo.style.fontWeight = "bold";
+            clics++;
+            contador.textContent = "Clics: " + clics;
+        });
+
+        restablecer.addEventListener("click", () => {
+            parrafo.textContent = "Esperando clic...";
+            parrafo.style.color = "black";
+            parrafo.style.fontWeight = "normal";
+            parrafo.style.fontSize = "16px";
+            parrafo.style.background = "transparent";
+            clics = 0;
+            contador.textContent = "Clics: 0";
+        });
+
+        cambiarTamaño.addEventListener("click", () => {
+            parrafo.style.fontSize = "24px";
+        });
+
+        cambiarFondo.addEventListener("click", () => {
+            parrafo.style.background = "green";
+        });
+        
+    </script>
+</body>
+</html>
